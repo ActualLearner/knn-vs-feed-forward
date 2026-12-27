@@ -1,0 +1,9 @@
+model,version,f1,lowest_f1,highest_f1,recall
+KNN,full preprocessing,0.569,0.56,0.582,0.701
+KNN,without standardization,0.483,0.457,0.52,0.617
+KNN,without grouping rare values,0.566,0.559,0.572,0.713
+KNN,without class balancing,0.498,0.466,0.52,0.41
+Neuron,full preprocessing,0.6,0.581,0.615,0.709
+Neuron,without standardization,0.452,0.451,0.453,0.998
+Neuron,without grouping rare values,0.599,0.584,0.612,0.711
+Neuron,without class balancing,0.543,0.514,0.558,0.443
