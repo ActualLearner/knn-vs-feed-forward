@@ -1,0 +1,9 @@
+model,class,accuracy,precision,recall,f1
+Always kept,cancelled,0.709,0.0,0.0,0.0
+Always kept,kept,0.709,0.709,1.0,0.83
+Always cancelled,cancelled,0.291,0.291,1.0,0.451
+Always cancelled,kept,0.291,0.0,0.0,0.0
+KNN,cancelled,0.703,0.493,0.679,0.571
+KNN,kept,0.703,0.844,0.713,0.773
+Neuron,cancelled,0.709,0.5,0.679,0.576
+Neuron,kept,0.709,0.846,0.722,0.779
