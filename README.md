@@ -125,17 +125,15 @@ Each row removes one preprocessing step. Scores are validation averages over 5 r
 
 ## Error analysis
 
-Average KNN results per group on the validation set. The neuron shows the same pattern.
+Errors on the 1,200 validation bookings, so the test set stays unused.
 
-| | Bookings | Lead time (days) | Booked online | Cancelled among 21 nearest |
+| | Errors | Error rate | False positives | False negatives |
 |---|---|---|---|---|
-| True positives | 243 | 111 | 89% | 57% |
-| False positives | 265 | 104 | 88% | 47% |
-| False negatives | 106 | 70 | 45% | 19% |
-| True negatives | 586 | 53 | 39% | 16% |
+| KNN | 371 | 30.9% | 265 | 106 |
+| Neuron | 341 | 28.4% | 228 | 113 |
 
-- False positives resemble real cancellations, and false negatives resemble kept bookings. The main source of error is overlap between the classes.
-- Both models misclassify the same 251 bookings, out of 371 errors for KNN and 341 for the neuron.
+- Both models make at least twice as many false positives as false negatives. Class weighting contributes to this, because it makes the models predict "cancelled" more often: without it, recall falls sharply (see the ablation study).
+- Both models misclassify the same 251 bookings. Since two very different models share many errors, the available features are a likely limit.
 
 ## Limitations
 
