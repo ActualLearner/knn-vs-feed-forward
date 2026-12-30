@@ -63,7 +63,7 @@ The project uses a random sample of 6,000 bookings from the Hotel Booking Demand
 | Validation | 1,200 | Selecting settings |
 | Test | 1,200 | Final evaluation |
 
-Splits are stratified by outcome. Tuning uses seed 0, and the ablation study uses seeds 0 to 4.
+Splits are stratified by outcome. The sample and test set use seed 123, tuning and error analysis use seed 0, and the ablation study uses seeds 0 to 4.
 
 **Cleaning**
 - Columns that reveal the outcome were removed, including reservation status, assigned room, parking requests and country.
@@ -89,7 +89,7 @@ Splits are stratified by outcome. Tuning uses seed 0, and the ablation study use
 
 ## Model selection
 
-Settings were selected by validation F1.
+Settings were selected by grid search: every combination was tried, and the one with the highest validation F1 was kept.
 
 **KNN:** 10 values of K with 2 distances. Selected: K = 21, Euclidean.
 
@@ -115,10 +115,10 @@ Each row removes one preprocessing step. Scores are validation averages over 5 r
 
 | | KNN F1 | KNN recall | Neuron F1 | Neuron recall |
 |---|---|---|---|---|
-| Full preprocessing | 0.57 | 0.70 | 0.60 | 0.71 |
-| Without standardization | 0.48 | 0.62 | 0.45 | 1.00 |
-| Without class balancing | 0.50 | 0.41 | 0.54 | 0.44 |
-| Without grouping rare values | 0.57 | 0.71 | 0.60 | 0.71 |
+| Full preprocessing | 0.569 | 0.701 | 0.600 | 0.709 |
+| Without standardization | 0.483 | 0.617 | 0.452 | 0.998 |
+| Without class balancing | 0.498 | 0.410 | 0.543 | 0.443 |
+| Without grouping rare values | 0.566 | 0.713 | 0.599 | 0.711 |
 
 - Without standardization, the neuron's scores become so large that softsign is almost flat. Training stalls, and nearly every booking is predicted as cancelled.
 - Grouping rare values does not change F1, but it removes 239 features.
@@ -140,7 +140,7 @@ Errors on the 1,200 validation bookings, so the test set stays unused.
 - KNN compares each new booking with every stored one, so prediction slows down as the data grows.
 - A single neuron can only learn a linear decision boundary.
 - Settings were selected on a single validation split, and 1,000 was the highest number of epochs in the search.
-- The neuron was not retuned for the ablation without standardization. A smaller learning rate might reduce that loss.
+- In the ablation study, both models were retrained for each version with the same settings. Without standardization, a smaller learning rate might reduce the neuron's loss in F1.
 - The data covers two hotels in one country.
 
 ## Reference
