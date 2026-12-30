@@ -42,12 +42,12 @@ python src/8_final_test.py           # test set evaluation
 
 The numbers give the intended order, but each script also runs on its own. Together they take about a minute.
 
-The selected settings are stored in `src/chosen_models.py`. The prepared data is included. To rebuild it, download [hotels.csv](https://github.com/rfordatascience/tidytuesday/tree/master/data/2020/2020-02-11) into `data/` and run `src/1_make_dataset.py`.
+The selected settings are stored in `src/chosen_models.py`. The original dataset ([hotels.csv](https://github.com/rfordatascience/tidytuesday/tree/master/data/2020/2020-02-11)) and the prepared data are both included in `data/`. To rebuild the prepared data, run `src/1_make_dataset.py`.
 
 ## Project structure
 
 ```
-data/       prepared bookings: training and validation, test
+data/       original dataset (hotels.csv) and prepared bookings: training and validation, test
 results/    tuning, ablation and test scores
 src/        models (knn.py, neuron.py, activations.py), data preparation (data.py),
             metrics (metrics.py) and the scripts above

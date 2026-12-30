@@ -1,7 +1,6 @@
 """Clean the full hotel dataset and save a small part of it.
 
-The two small files are already in data/, so you only need this to rebuild them:
-download hotels.csv (link in the README) into data/ first.
+The two small files are already in data/, so you only need this to rebuild them.
 """
 import numpy as np
 
